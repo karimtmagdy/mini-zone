@@ -18,7 +18,7 @@ export function CreateBrandForm({ onCreated }: ICreateBrandFormProps) {
     <CardForm
       as="form"
       onSubmit={createSubmit}
-      className="grid gap-3 rounded-lg border p-4 md:grid-cols-2"
+      className="grid gap-3 rounded-lg border-none p-0 md:grid-cols-2"
     >
       <p className="text-sm text-muted-foreground md:col-span-2">
         Creates a new brand that can be linked to products in the catalog.

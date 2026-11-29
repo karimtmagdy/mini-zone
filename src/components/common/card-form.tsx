@@ -24,10 +24,10 @@ function BaseCardForm<T extends React.ElementType = "div">({
     <Component
       {...props}
       className={cn(
-        "w-full max-w-lg bg-background",
-        Component === "form"
-          ? "flex flex-col gap-2 rounded-2xl border p-6"
-          : "space-y-2",
+        "flex w-full max-w-lg gap-2",
+        Component === "form" ? "flex-col" : "flex-row",
+        // ? "flex flex-col gap-2 rounded-2xl border p-6"
+        // : "space-y-2",
         className
       )}
     >

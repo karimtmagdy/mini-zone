@@ -23,7 +23,7 @@ export function CreateEmployeeForm({ onCreated }: ICreateEmployeeFormProps) {
   return (
     <CardForm
       onSubmit={createSubmit}
-      className="grid gap-3 rounded-lg border p-4 md:grid-cols-2"
+      className="grid gap-3 border-none p-0 md:grid-cols-2"
     >
       <p className="text-sm text-muted-foreground md:col-span-2">
         Creates a login account, then links an employee profile with the chosen

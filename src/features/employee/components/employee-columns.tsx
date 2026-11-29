@@ -1,17 +1,35 @@
 import {
+  columnVisibilityFeature,
   createColumnHelper,
+  createSortedRowModel,
   rowPaginationFeature,
+  rowSelectionFeature,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_text,
   tableFeatures,
 } from "@tanstack/react-table"
 
 import { Badge } from "@/components/ui/badge"
+import { Checkbox } from "@/components/ui/checkbox"
+import { CellViewerTable } from "@/components/common/table/cell-viewer.table"
 import { EmployeeRowActions } from "@/features/employee/components/employee-row-actions"
 import type {
   EmployeeEntity,
   EmployeeStatus,
 } from "@/features/employee/model/employee.entity"
 
-export const employeeTableFeatures = tableFeatures({ rowPaginationFeature })
+export const employeeTableFeatures = tableFeatures({
+  rowPaginationFeature,
+  rowSortingFeature,
+  columnVisibilityFeature,
+  rowSelectionFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: {
+    alphanumeric: sortFn_alphanumeric,
+    text: sortFn_text,
+  },
+})
 
 const helper = createColumnHelper<
   typeof employeeTableFeatures,
@@ -32,16 +50,51 @@ const STATUS_VARIANT: Record<
 }
 
 export const employeeColumns = helper.columns([
-  helper.accessor("code", { header: "Code" }),
-  helper.accessor("jobRole", { header: "Job role" }),
-  helper.accessor("department", { header: "Department" }),
-  helper.accessor("job", { header: "Job" }),
+  helper.display({
+    id: "select",
+    enableSorting: false,
+    enableHiding: false,
+    header: ({ table }) => (
+      <Checkbox
+        aria-label="Select all rows"
+        checked={table.getIsAllPageRowsSelected()}
+        indeterminate={table.getIsSomePageRowsSelected()}
+        onCheckedChange={(checked) =>
+          table.toggleAllPageRowsSelected(checked === true)
+        }
+      />
+    ),
+    cell: ({ row }) => (
+      <Checkbox
+        aria-label={`Select ${row.original.code}`}
+        checked={row.getIsSelected()}
+        disabled={!row.getCanSelect()}
+        onCheckedChange={(checked) => row.toggleSelected(checked === true)}
+      />
+    ),
+  }),
+  helper.accessor("code", {
+    header: ({ column }) => <CellViewerTable column={column} title="Code" />,
+  }),
+  helper.accessor("jobRole", {
+    header: ({ column }) => (
+      <CellViewerTable column={column} title="Job role" />
+    ),
+  }),
+  helper.accessor("department", {
+    header: ({ column }) => (
+      <CellViewerTable column={column} title="Department" />
+    ),
+  }),
+  helper.accessor("job", {
+    header: ({ column }) => <CellViewerTable column={column} title="Job" />,
+  }),
   helper.accessor("salary", {
-    header: "Salary",
+    header: ({ column }) => <CellViewerTable column={column} title="Salary" />,
     cell: ({ getValue }) => getValue().toLocaleString(),
   }),
   helper.accessor("status", {
-    header: "Status",
+    header: ({ column }) => <CellViewerTable column={column} title="Status" />,
     cell: ({ getValue }) => {
       const status = getValue()
       return <Badge variant={STATUS_VARIANT[status]}>{status}</Badge>
@@ -49,6 +102,8 @@ export const employeeColumns = helper.columns([
   }),
   helper.display({
     id: "actions",
+    enableSorting: false,
+    enableHiding: false,
     header: "",
     cell: ({ row }) => <EmployeeRowActions employee={row.original} />,
   }),

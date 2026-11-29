@@ -21,13 +21,16 @@ export function UpdateEmployeeForm({
   employee,
   onUpdated,
 }: IUpdateEmployeeFormProps) {
-  const { form, mutation, updateSubmit } = useUpdateEmployee(employee, onUpdated)
+  const { form, mutation, updateSubmit } = useUpdateEmployee(
+    employee,
+    onUpdated
+  )
 
   return (
     <CardForm
       as="form"
       onSubmit={updateSubmit}
-      className="grid gap-3 rounded-lg border p-4 md:grid-cols-2"
+      className="grid gap-3 rounded-lg border-none p-0 md:grid-cols-2"
     >
       <FormField
         form={form}
